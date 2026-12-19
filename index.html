@@ -3,81 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For You ❤️</title>
+  <title>For You 💌</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #ffe4ec, #ffd6e0);
-      font-family: "Padauk", "Myanmar Text", sans-serif;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #fdecef;
+      background-image:
+        linear-gradient(to right, rgba(235, 140, 160, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(235, 140, 160, 0.18) 1px, transparent 1px);
+      background-size: 22px 22px;
       padding: 20px;
-      text-align: center;
+      overflow: hidden;
     }
 
     .card {
-      background: #fff;
-      padding: 32px 24px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(255, 77, 121, 0.2);
-      max-width: 420px;
       width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #f6b8c8;
+      border-radius: 26px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(214, 76, 118, 0.18);
+      position: relative;
+      backdrop-filter: blur(6px);
     }
 
-    .emoji { font-size: 64px; margin-bottom: 10px; }
-    h1 { color: #d6336c; font-size: 22px; margin: 10px 0 24px; line-height: 1.5; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c9184a;
+      background: #ffe5ec;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
 
-    .buttons {
+    .pet {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .question {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #b83260;
+      margin: 6px 0 16px;
+      min-height: 52px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      gap: 14px;
+      justify-content: center;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 165px;
+      display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 6px;
     }
 
     button {
       border: none;
-      border-radius: 12px;
-      padding: 12px 24px;
-      font-size: 16px;
-      font-weight: bold;
+      border-radius: 14px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), font-size 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
     }
 
     #yesBtn {
-      background: #ff4d79;
+      background: linear-gradient(135deg, #ff5c8a, #ff2e63);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(255, 77, 121, 0.35);
+      padding: 13px 28px;
+      font-size: 16px;
+      box-shadow: 0 12px 22px rgba(255, 46, 99, 0.3);
+      z-index: 2;
     }
 
     #noBtn {
-      background: #e9ecef;
-      color: #495057;
+      background: #ffe0e8;
+      color: #9e2a52;
+      padding: 12px 24px;
+      font-size: 15px;
+      position: relative;
+      z-index: 3;
+      touch-action: manipulation;
     }
 
-    /* Envelope Screen */
-    .hidden { display: none; }
+    .bubble {
+      position: fixed;
+      background: #fff;
+      color: #9e2a52;
+      border: 1.5px solid #ff8fab;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      pointer-events: none;
+      z-index: 999;
+      animation: popFade 1.2s ease forwards;
+    }
 
-    .envelope-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      cursor: pointer;
+    @keyframes popFade {
+      0% { opacity: 0; transform: translateY(6px) scale(0.92); }
+      20% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-22px) scale(0.96); }
+    }
+
+    .shake {
+      animation: shakeCard 0.28s ease;
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .heart-fall {
+      position: fixed;
+      top: -28px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fallSpin linear forwards;
+    }
+
+    @keyframes fallSpin {
+      to {
+        transform: translateY(108vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .letter-wrap {
+      display: none;
+      margin-top: 6px;
     }
 
     .envelope {
-      position: relative;
       width: 240px;
-      height: 150px;
-      background: #ff85a2;
-      border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.25);
-      margin-top: 20px;
+      height: 148px;
+      margin: 14px auto 20px;
+      position: relative;
+      background: #ff8fab;
+      border-radius: 0 0 14px 14px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(255, 77, 121, 0.22);
     }
 
     .flap {
@@ -88,7 +172,7 @@
       height: 0;
       border-left: 120px solid transparent;
       border-right: 120px solid transparent;
-      border-top: 85px solid #ff5c8a;
+      border-top: 86px solid #ff5c8a;
       transform-origin: top;
       transition: transform 0.6s ease;
       z-index: 3;
@@ -99,108 +183,89 @@
       z-index: 1;
     }
 
-    .letter {
+    .paper {
+      display: none;
+      text-align: left;
+      background: #fffdfd;
+      border: 2px dashed #f497b6;
+      border-radius: 16px;
+      padding: 20px 18px;
+      color: #5c273b;
+      line-height: 1.8;
+      position: relative;
+      animation: riseUp 0.55s ease;
+    }
+
+    .paper.show { display: block; }
+
+    .clip {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 10px;
-      height: 130px;
-      background: #fff;
-      border-radius: 6px;
-      padding: 14px;
-      font-size: 14px;
-      color: #333;
-      line-height: 1.6;
-      transition: transform 0.6s ease;
-      z-index: 2;
-      overflow-y: auto;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      top: -12px;
+      right: 18px;
+      background: #ff4d79;
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
-    .envelope.open .letter {
-      transform: translateY(-95px);
-      height: 185px;
-      z-index: 4;
+    .reset-btn {
+      margin-top: 14px;
+      background: #ffe5ec;
+      color: #b83260;
+      padding: 9px 16px;
+      font-size: 13px;
     }
 
-    .hint { color: #d6336c; font-size: 14px; margin-top: 6px; }
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <!-- Step 1: Question -->
-    <div id="questionScreen">
-      <div class="emoji" id="emoji">🥺</div>
-      <h1 id="questionText">ကိုယ့်ကို ချစ်လား? ❤️</h1>
-      <div class="buttons">
-        <button id="yesBtn">Yes (ချစ်တယ်)</button>
-        <button id="noBtn">No (မချစ်ဘူး)</button>
+  <div class="card" id="card">
+    <div class="badge" id="progressBadge">အဆင့် 1 / 7</div>
+
+    <div id="quizView">
+      <div class="pet" id="petBox"></div>
+      <div class="question" id="questionText">ပြန်ချစ်ပါတော့နော်... 💕</div>
+      <div class="arena" id="arena">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No</button>
       </div>
     </div>
 
-    <!-- Step 2: Envelope -->
-    <div id="envelopeScreen" class="hidden">
-      <h1>Yay! ချစ်မယ်မှန်း သိပြီးသားပါ 🥰</h1>
-      <div class="envelope-wrap" id="envelopeWrap">
-        <div class="envelope" id="envelope">
-          <div class="flap"></div>
-          <div class="letter">
-            <strong>ချစ်သူသို့ 💌</strong><br /><br />
-            အမြဲတမ်း အနားမှာ ရှိပေးလို့ ကျေးဇူးတင်ပါတယ်။
-            နေ့ရက်တိုင်း ပျော်ရွှင်ပါစေနော်။
-            အများကြီး ချစ်တယ် ❤️
-          </div>
-        </div>
-        <div class="hint" id="hintText">စာအိတ်လေးကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ 👆</div>
+    <div class="letter-wrap" id="letterWrap">
+      <div class="question" style="margin-bottom: 4px;">စာအိတ်လေးကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ 💌</div>
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
       </div>
+      <div class="paper" id="paper">
+        <div class="clip">📎 For You</div>
+        <h3 id="letterTitle" style="margin:0 0 8px; color:#c9184a;">ချစ်ရပါသော... ❤️</h3>
+        <p id="letterBody" style="margin:0 0 10px;"></p>
+        <p style="margin:0; text-align:right; font-weight:700; color:#b83260;">
+          အမြဲသတိရလျက် ✨
+        </p>
+      </div>
+      <button class="reset-btn" id="resetBtn">ပြန်စမ်းကြည့်မယ် ↺</button>
     </div>
   </div>
 
   <script>
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const questionText = document.getElementById("questionText");
-    const emoji = document.getElementById("emoji");
-    const questionScreen = document.getElementById("questionScreen");
-    const envelopeScreen = document.getElementById("envelopeScreen");
-    const envelope = document.getElementById("envelope");
-    const envelopeWrap = document.getElementById("envelopeWrap");
-    const hintText = document.getElementById("hintText");
+    const params = new URLSearchParams(location.search);
+    const recipient = params.get("to") || "မမ";
 
-    const noMessages = [
-      "တကယ် မချစ်ဘူးလား? 🥺",
-      "ပြန်စဉ်းစားပါဦးနော်...",
-      "ဝမ်းနည်းသွားပြီ 😭",
-      "Yes လေး နှိပ်လိုက်ပါနော် ❤️",
-      "No နှိပ်လို့ မရတော့ဘူးနော် 😆"
+    const stages = [
+      { q: `${recipient} ကိုယ့်ကို တကယ်ပြန်ချစ်လား? 🥺`, mood: "plead", tip: "မငြင်းပါနဲ့ကွာ" },
+      { q: "စိတ်ဆိုးသွားပြီနော် 😤", mood: "mad", tip: "No ကို မနှိပ်နဲ့တော့" },
+      { q: "တစ်ခါလောက်ပဲ စဉ်းစားပေးပါ 🙏", mood: "plead", tip: "Yes က ပိုလှတယ်" },
+      { q: "မျက်ရည်ကျတော့မယ် 😭", mood: "cry", tip: "လက်ချောင်းချော်တာ မလား?" },
+      { q: "ဒါဆိုရင် စိတ်ဆာသွားလိုက်တော့မယ်နော် 💔", mood: "cry", tip: "ပြန်မငြင်းရဘူးနော်" },
+      { q: "နောက်ဆုံးအခွင့်အရေးပဲနော် 🫣", mood: "mad", tip: "ဖမ်းမိရင် Yes ပဲ" },
+      { q: "အခုတော့ Yes ပဲ ကျန်တော့တယ် 🥰", mood: "happy", tip: "နှိပ်လိုက်တော့!" }
     ];
 
-    const emojis = ["😢", "🥹", "😭", "🙏", "🥰"];
-    let noCount = 0;
-    let yesFontSize = 16;
-
-    noBtn.addEventListener("click", () => {
-      if (noCount < noMessages.length) {
-        questionText.textContent = noMessages[noCount];
-        emoji.textContent = emojis[noCount];
-      }
-      noCount++;
-      yesFontSize += 8;
-      yesBtn.style.fontSize = yesFontSize + "px";
-      yesBtn.style.padding = (12 + noCount * 4) + "px " + (24 + noCount * 6) + "px";
-    });
-
-    yesBtn.addEventListener("click", () => {
-      questionScreen.classList.add("hidden");
-      envelopeScreen.classList.remove("hidden");
-    });
-
-    envelopeWrap.addEventListener("click", () => {
-      envelope.classList.toggle("open");
-      hintText.textContent = envelope.classList.contains("open")
-        ? "ပြန်ပိတ်ချင်ရင် ထပ်နှိပ်ပါ"
-        : "စာအိတ်လေးကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ 👆";
-    });
-  </script>
-</body>
-  </html>
+    const l
