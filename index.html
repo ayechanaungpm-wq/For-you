@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For You 💌</title>
+  <title>For You 💕</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
+      padding: 0;
       font-family: system-ui, -apple-system, sans-serif;
-      background-color: #fdecef;
-      background-image:
-        linear-gradient(to right, rgba(235, 140, 160, 0.18) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(235, 140, 160, 0.18) 1px, transparent 1px);
-      background-size: 22px 22px;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8e8ea;
       padding: 20px;
       overflow: hidden;
     }
@@ -24,248 +25,199 @@
     .card {
       width: 100%;
       max-width: 390px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid #f6b8c8;
-      border-radius: 26px;
-      padding: 26px 20px;
+      background: #fff7f7;
+      border-radius: 22px;
+      padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 20px 44px rgba(214, 76, 118, 0.18);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
       position: relative;
-      backdrop-filter: blur(6px);
     }
 
     .badge {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #c9184a;
-      background: #ffe5ec;
-      padding: 4px 12px;
+      background: #ffd6dc;
+      color: #b81d48;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 22px;
     }
 
-    .pet {
-      width: 128px;
-      height: 128px;
-      margin: 0 auto 10px;
-      display: grid;
-      place-items: center;
-    }
-
-    .question {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #b83260;
-      margin: 6px 0 16px;
-      min-height: 52px;
+    #questionText {
+      font-size: 21px;
+      line-height: 1.65;
+      color: #3a1f26;
+      margin-bottom: 30px;
+      min-height: 84px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .arena {
+    .buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      min-height: 64px;
       position: relative;
-      min-height: 165px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 6px;
     }
 
     button {
       border: none;
-      border-radius: 14px;
-      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), font-size 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     }
 
     #yesBtn {
-      background: linear-gradient(135deg, #ff5c8a, #ff2e63);
+      background: #e11d48;
       color: #fff;
-      padding: 13px 28px;
-      font-size: 16px;
-      box-shadow: 0 12px 22px rgba(255, 46, 99, 0.3);
       z-index: 2;
     }
 
+    #yesBtn:hover {
+      background: #be123c;
+    }
+
     #noBtn {
-      background: #ffe0e8;
-      color: #9e2a52;
-      padding: 12px 24px;
-      font-size: 15px;
+      background: #f3d5da;
+      color: #4a252d;
       position: relative;
-      z-index: 3;
-      touch-action: manipulation;
-    }
-
-    .bubble {
-      position: fixed;
-      background: #fff;
-      color: #9e2a52;
-      border: 1.5px solid #ff8fab;
-      border-radius: 12px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-      pointer-events: none;
-      z-index: 999;
-      animation: popFade 1.2s ease forwards;
-    }
-
-    @keyframes popFade {
-      0% { opacity: 0; transform: translateY(6px) scale(0.92); }
-      20% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-22px) scale(0.96); }
-    }
-
-    .shake {
-      animation: shakeCard 0.28s ease;
-    }
-
-    @keyframes shakeCard {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
-    }
-
-    .heart-fall {
-      position: fixed;
-      top: -28px;
-      pointer-events: none;
-      z-index: 9999;
-      animation: fallSpin linear forwards;
-    }
-
-    @keyframes fallSpin {
-      to {
-        transform: translateY(108vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    .letter-wrap {
-      display: none;
-      margin-top: 6px;
-    }
-
-    .envelope {
-      width: 240px;
-      height: 148px;
-      margin: 14px auto 20px;
-      position: relative;
-      background: #ff8fab;
-      border-radius: 0 0 14px 14px;
-      cursor: pointer;
-      box-shadow: 0 12px 24px rgba(255, 77, 121, 0.22);
-    }
-
-    .flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 0;
-      border-left: 120px solid transparent;
-      border-right: 120px solid transparent;
-      border-top: 86px solid #ff5c8a;
-      transform-origin: top;
-      transition: transform 0.6s ease;
-      z-index: 3;
-    }
-
-    .envelope.open .flap {
-      transform: rotateX(180deg);
       z-index: 1;
     }
 
-    .paper {
+    #noBtn:hover {
+      background: #eac2c9;
+    }
+
+    .envelope-box {
       display: none;
-      text-align: left;
-      background: #fffdfd;
-      border: 2px dashed #f497b6;
+      margin-top: 20px;
+      padding: 18px;
       border-radius: 16px;
-      padding: 20px 18px;
-      color: #5c273b;
-      line-height: 1.8;
-      position: relative;
-      animation: riseUp 0.55s ease;
+      background: #ffe9ed;
+      border: 1px dashed #e11d48;
+      color: #6b152d;
+      animation: popIn 0.4s ease;
     }
 
-    .paper.show { display: block; }
-
-    .clip {
-      position: absolute;
-      top: -12px;
-      right: 18px;
-      background: #ff4d79;
-      color: #fff;
-      font-size: 12px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 700;
+    .envelope-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
     }
 
-    .reset-btn {
-      margin-top: 14px;
-      background: #ffe5ec;
-      color: #b83260;
-      padding: 9px 16px;
-      font-size: 13px;
-    }
-
-    @keyframes riseUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popIn {
+      from {
+        transform: scale(0.88);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card" id="card">
-    <div class="badge" id="progressBadge">အဆင့် 1 / 7</div>
+  <div class="card">
+    <div class="badge" id="stepBadge">အဆင့် 1 / 4</div>
+    <div id="questionText">မင်းငါကို ချစ်နိုင်မလား... 💕</div>
 
-    <div id="quizView">
-      <div class="pet" id="petBox"></div>
-      <div class="question" id="questionText">ပြန်ချစ်ပါတော့နော်... 💕</div>
-      <div class="arena" id="arena">
-        <button id="yesBtn">Yes 💖</button>
-        <button id="noBtn">No</button>
-      </div>
+    <div class="buttons" id="btnGroup">
+      <button id="yesBtn" type="button">Yes 💕</button>
+      <button id="noBtn" type="button">No</button>
     </div>
 
-    <div class="letter-wrap" id="letterWrap">
-      <div class="question" style="margin-bottom: 4px;">စာအိတ်လေးကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ 💌</div>
-      <div class="envelope" id="envelope">
-        <div class="flap"></div>
-      </div>
-      <div class="paper" id="paper">
-        <div class="clip">📎 For You</div>
-        <h3 id="letterTitle" style="margin:0 0 8px; color:#c9184a;">ချစ်ရပါသော... ❤️</h3>
-        <p id="letterBody" style="margin:0 0 10px;"></p>
-        <p style="margin:0; text-align:right; font-weight:700; color:#b83260;">
-          အမြဲသတိရလျက် ✨
-        </p>
-      </div>
-      <button class="reset-btn" id="resetBtn">ပြန်စမ်းကြည့်မယ် ↺</button>
+    <div class="envelope-box" id="envelopeBox">
+      <div class="envelope-icon">💌</div>
+      <div>မိဘတွေလည်း သဘောတူပြီဆိုတော့ ဖိတ်စာရိုက်ပြီးပြီနော်... 💍✨</div>
     </div>
   </div>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const recipient = params.get("to") || "မမ";
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const questionText = document.getElementById("questionText");
+    const stepBadge = document.getElementById("stepBadge");
+    const btnGroup = document.getElementById("btnGroup");
+    const envelopeBox = document.getElementById("envelopeBox");
 
-    const stages = [
-      { q: `${recipient} ကိုယ့်ကို တကယ်ပြန်ချစ်လား? 🥺`, mood: "plead", tip: "မငြင်းပါနဲ့ကွာ" },
-      { q: "စိတ်ဆိုးသွားပြီနော် 😤", mood: "mad", tip: "No ကို မနှိပ်နဲ့တော့" },
-      { q: "တစ်ခါလောက်ပဲ စဉ်းစားပေးပါ 🙏", mood: "plead", tip: "Yes က ပိုလှတယ်" },
-      { q: "မျက်ရည်ကျတော့မယ် 😭", mood: "cry", tip: "လက်ချောင်းချော်တာ မလား?" },
-      { q: "ဒါဆိုရင် စိတ်ဆာသွားလိုက်တော့မယ်နော် 💔", mood: "cry", tip: "ပြန်မငြင်းရဘူးနော်" },
-      { q: "နောက်ဆုံးအခွင့်အရေးပဲနော် 🫣", mood: "mad", tip: "ဖမ်းမိရင် Yes ပဲ" },
-      { q: "အခုတော့ Yes ပဲ ကျန်တော့တယ် 🥰", mood: "happy", tip: "နှိပ်လိုက်တော့!" }
+    const steps = [
+      {
+        badge: "အဆင့် 1 / 4",
+        text: "မင်းငါကို ချစ်နိုင်မလား... 💕",
+        yesLabel: "ချစ်တယ် 💕"
+      },
+      {
+        badge: "အဆင့် 2 / 4",
+        text: "မင်းငါကို ချစ်မယ်ဆိုတာ သိသားပဲ... 🥰",
+        yesLabel: "ဟုတ်တယ် 💖"
+      },
+      {
+        badge: "အဆင့် 3 / 4",
+        text: "အဲ့ဒါဆို ငါမင်းမိဘတွေကို အသိပေးလိုက်တော့မယ်နော်... 🙏",
+        yesLabel: "အိုကေ 💐"
+      },
+      {
+        badge: "အဆင့် 4 / 4",
+        text: "မိဘတွေကလည်း သဘောတူတော့ ဖိတ်စာရိုက်လိုက်တော့မယ်နော်... 💌",
+        yesLabel: "ဖိတ်စာကြည့်မယ် 🎉"
+      }
     ];
 
-    const l
+    const noMessages = [
+      "မရဘူးလေ... ငါ့ကို ချစ်မှာပါ 🥺",
+      "No နှိပ်လို့ မရတော့ဘူးနော် 😤",
+      "မိဘတွေဆီ ဖုန်းဆက်တော့မယ်နော် 📞",
+      "ဖိတ်စာတောင် ရိုက်ပြီးနေပြီ 😂"
+    ];
+
+    let stepIndex = 0;
+    let noCount = 0;
+    let yesScale = 1;
+
+    function renderStep() {
+      const current = steps[stepIndex];
+      stepBadge.textContent = current.badge;
+      questionText.textContent = current.text;
+      yesBtn.textContent = current.yesLabel;
+    }
+
+    yesBtn.addEventListener("click", () => {
+      if (stepIndex < steps.length - 1) {
+        stepIndex++;
+        yesScale = 1;
+        yesBtn.style.transform = "scale(1)";
+        noBtn.style.transform = "translate(0px, 0px) scale(1)";
+        renderStep();
+      } else {
+        stepBadge.textContent = "ပြီးပြီ 🎉";
+        questionText.textContent = "ပျော်လိုက်တာ... ဘဝတစ်လျှောက်လုံး အတူတူပဲနော် 💖";
+        btnGroup.style.display = "none";
+        envelopeBox.style.display = "block";
+      }
+    });
+
+    noBtn.addEventListener("click", () => {
+      const msg = noMessages[Math.min(noCount, noMessages.length - 1)];
+      questionText.textContent = msg;
+      noCount++;
+
+      yesScale = Math.min(yesScale + 0.14, 1.55);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const dx = (Math.random() > 0.5 ? 1 : -1) * (45 + Math.random() * 45);
+      const dy = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 20);
+      const noScale = Math.max(0.65, 1 - noCount * 0.08);
+      noBtn.style.transform = `translate(${dx}px, ${dy}px) scale(${noScale})`;
+    });
+
+    renderStep();
+  </script>
+</body>
+</html>
